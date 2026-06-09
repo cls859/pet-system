@@ -1,0 +1,67 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "普通用户" as User
+actor "管理员" as Admin
+Admin --|> User
+
+rectangle "同城宠物寄领养系统" {
+  (用户注册) as UC1
+  (用户登录) as UC2
+  (修改个人签名) as UC3
+  (浏览宠物信息) as UC4
+  (搜索宠物) as UC5
+  (提交领养申请) as UC6
+  (手写电子签名) as UC7
+  (查看电子合同) as UC8
+  (查看控制台统计) as UC9
+  (上传宠物图片) as UC10
+  (添加宠物) as UC11
+  (修改宠物信息) as UC12
+  (删除宠物) as UC13
+  (寄养转领养) as UC14
+  (查看宠物轨迹) as UC15
+  (审核领养申请) as UC16
+  (查看申请列表) as UC17
+}
+
+' 普通用户用例
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+
+' 管理员独有用例
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+
+' 用例关系
+UC6 ..> UC7 : <<include>>
+UC8 ..> UC6 : <<extend>>
+UC16 ..> UC17 : <<extend>>
+UC10 ..> UC11 : <<include>>
+UC6 ..> UC2 : <<include>>
+UC16 ..> UC2 : <<include>>
+
+note right of UC8
+  领养审核通过后
+  生成电子合同
+end note
+
+note bottom of UC16
+  管理员审核
+  通过或拒绝
+end note
+@enduml

@@ -1,0 +1,32 @@
+### 测试：往数据库里添加一只柯基
+POST http://localhost:8080/pets/add
+Content-Type: application/json
+
+{
+  "name": "豆包",
+  "species": "狗",
+  "breed": "柯基",
+  "age": 6,
+  "status": 0
+}
+
+### 1. 修改“豆包”的年龄 (假设豆包的 ID 是 2)
+### 注意：如果你的豆包 ID 不是 2，请修改下面的 "id" 字段
+PUT http://localhost:8080/pets/update
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "豆包",
+  "species": "狗",
+  "breed": "柯基",
+  "age": 7,
+  "status": 0
+}
+
+### 2. 条件查询：只看“猫”
+GET http://localhost:8080/pets/search?species=猫
+
+### 3. 删除“豆包” (根据 ID 删除)
+### 路径最后的数字 2 对应要删除的宠物 ID
+DELETE http://localhost:8080/pets/delete/2
