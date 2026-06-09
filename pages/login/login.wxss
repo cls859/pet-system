@@ -1,0 +1,44 @@
+/* ===== 角色选项卡 ===== */
+.role-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  background: #f5f5f5;
+  font-size: 14px;
+  color: #666;
+}
+.role-tab-active {
+  background: #ecf5ff;
+  color: #409EFF;
+  font-weight: bold;
+}
+
+/* ===== 验证码区域 ===== */
+.captcha-box {
+  width: 180rpx;
+  height: 84rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #409EFF, #66B1FF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.captcha-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 12rpx;
+  font-style: italic;
+  user-select: none;
+}
+.captcha-error {
+  animation: shake 0.4s ease;
+  background: linear-gradient(135deg, #F56C6C, #F89898);
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}

@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Mini Program ###
+miniprogram/node_modules/
+miniprogram/minitest/
+miniprogram/.codex/
+miniprogram/.agents/
+*.log
+.DS_Store

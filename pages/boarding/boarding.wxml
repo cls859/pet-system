@@ -1,0 +1,89 @@
+<view class="page-body pb-tab safe-bottom">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input placeholder="搜索宠物昵称" value="{{searchName}}" bindinput="onSearchName" class="search-input" confirm-type="search" bindconfirm="doSearch" />
+    <button size="mini" type="primary" bindtap="doSearch">搜索</button>
+  </view>
+
+  <!-- 列表 -->
+  <block wx:for="{{pets}}" wx:key="id">
+    <view class="card flex-row gap-md">
+      <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" mode="aspectFill" class="pet-thumb" />
+      <view wx:else class="pet-thumb-placeholder">🐾</view>
+
+      <view class="flex-1" style="min-width:0;">
+        <view class="flex-between">
+          <text class="text-bold text-md">{{item.name}}</text>
+          <text class="text-sm text-muted text-ellipsis" style="max-width:180rpx;">{{item.species}} · {{item.breed}}</text>
+        </view>
+        <view class="flex-row gap-sm mt-sm">
+          <text class="text-sm text-secondary">{{item.gender}}</text>
+          <text class="text-sm text-secondary">|</text>
+          <text class="text-sm text-secondary">{{item.age}}岁</text>
+          <text wx:if="{{item.isVaccinated === 1}}" class="text-sm">💉</text>
+          <text wx:if="{{item.isSterilized === 1}}" class="text-sm">✂️</text>
+        </view>
+      </view>
+
+      <view wx:if="{{role === 0}}" class="action-more" bindtap="showActions" data-id="{{item.id}}">
+        <text>⋮</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && pets.length === 0}}" class="empty-state">
+    <text class="empty-icon">🐾</text>
+    <text class="empty-text">暂无寄养宠物</text>
+    <text class="text-sm text-muted mt-sm">{{role === 0 ? "点击右下角 + 添加第一只宠物" : "暂时还没有寄养宠物哦"}}</text>
+  </view>
+
+  <!-- 悬浮添加按钮（仅管理员可见） -->
+  <view wx:if="{{role === 0 && !showAdd}}" class="fab" bindtap="openAdd">
+    <text>＋</text>
+  </view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view wx:if="{{showAdd}}" class="modal-overlay" bindtap="closeAdd">
+    <view class="modal-sheet" catchtap="noop" catchtouchmove="noop">
+      <view class="modal-header">
+        <text class="modal-title">{{editing ? '编辑宠物' : '新增宠物'}}</text>
+        <text class="modal-close" bindtap="closeAdd">✕</text>
+      </view>
+
+      <view class="flex-col gap-md">
+        <input placeholder="昵称 *" value="{{current.name}}" bindinput="onPetName" class="input" />
+        <picker value="{{speciesIndex}}" range="{{speciesList}}" bindchange="onSpecies">
+          <view class="input flex-between">
+            <text>物种</text>
+            <text class="text-secondary">{{current.species}}</text>
+          </view>
+        </picker>
+        <input placeholder="品种" value="{{current.breed}}" bindinput="onBreed" class="input" />
+        <picker value="{{genderIndex}}" range="{{genderList}}" bindchange="onGender">
+          <view class="input flex-between">
+            <text>性别</text>
+            <text class="text-secondary">{{current.gender}}</text>
+          </view>
+        </picker>
+        <input placeholder="年龄（岁）" type="number" value="{{current.age}}" bindinput="onAge" class="input" />
+        <view class="flex-row gap-xl">
+          <view class="flex-row gap-xs" bindtap="toggleVaccinated">
+            <checkbox checked="{{current.isVaccinated == 1}}" value="1" /> <text>已疫苗</text>
+          </view>
+          <view class="flex-row gap-xs" bindtap="toggleSterilized">
+            <checkbox checked="{{current.isSterilized == 1}}" value="1" /> <text>已绝育</text>
+          </view>
+        </view>
+        <view bindtap="chooseImage" class="flex-center flex-col p-md" style="border:1px dashed #e8e8e8;border-radius:16rpx;">
+          <image wx:if="{{current.imageUrl}}" src="{{current.imageUrl}}" mode="aspectFill" class="pet-thumb-lg" />
+          <text wx:else class="text-muted">📷 点击上传照片</text>
+        </view>
+        <button type="primary" bindtap="savePet">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

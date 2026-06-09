@@ -1,0 +1,5 @@
+/* ===== 搜索栏固定在顶部 ===== */
+.search-bar {
+  position: relative;
+  z-index: 10;
+}

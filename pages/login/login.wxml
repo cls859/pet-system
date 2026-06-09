@@ -1,0 +1,52 @@
+<view class="flex-center flex-col" style="min-height:100vh;padding:40rpx;box-sizing:border-box;">
+  <!-- Logo 区 -->
+  <view class="text-center mb-lg">
+    <text style="font-size:64px;">🐾</text>
+    <view class="text-xl text-bold mt-sm" style="color:#409EFF;">{{isRegister ? '新用户注册' : '宠物寄领养系统'}}</view>
+    <view class="text-sm text-muted mt-sm">{{isRegister ? '加入我们，给宠物一个温暖的家' : '登录你的账户'}}</view>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="card" style="width:100%;max-width:680rpx;">
+    <view class="flex-col gap-md">
+
+      <!-- 角色选择（仅登录模式） -->
+      <view wx:if="{{!isRegister}}" class="flex-row gap-md" style="justify-content:center;">
+        <view class="role-tab {{loginRole === 'user' ? 'role-tab-active' : ''}}" bindtap="onRoleChange" data-role="user">
+          <text>👤 用户</text>
+        </view>
+        <view class="role-tab {{loginRole === 'admin' ? 'role-tab-active' : ''}}" bindtap="onRoleChange" data-role="admin">
+          <text>🔧 管理员</text>
+        </view>
+      </view>
+
+      <input placeholder="请输入账号" value="{{username}}" bindinput="onUsername" class="input" />
+      <input placeholder="请输入密码" password value="{{password}}" bindinput="onPassword" class="input" />
+
+      <!-- 注册额外字段 -->
+      <block wx:if="{{isRegister}}">
+        <input placeholder="电话（选填）" value="{{phone}}" bindinput="onPhone" class="input" />
+        <input placeholder="地址（选填）" value="{{address}}" bindinput="onAddress" class="input" />
+      </block>
+
+      <!-- 验证码（仅用户登录） -->
+      <view wx:if="{{!isRegister && loginRole === 'user'}}" class="flex-row gap-sm">
+        <input placeholder="验证码" value="{{codeInput}}" bindinput="onCodeInput" class="input" style="flex:1;" maxlength="4" />
+        <view class="captcha-box {{codeError ? 'captcha-error' : ''}}" bindtap="refreshCaptcha">
+          <text class="captcha-text">{{captchaText}}</text>
+        </view>
+      </view>
+
+      <!-- 记住密码 -->
+      <view wx:if="{{!isRegister}}" class="flex-row gap-sm" bindtap="toggleRemember">
+        <checkbox checked="{{rememberPwd}}" />
+        <text class="text-sm text-muted">记住密码</text>
+      </view>
+
+      <button type="primary" bindtap="handleSubmit" style="margin-top:8rpx;">{{isRegister ? '立即注册' : '立即进入'}}</button>
+    </view>
+    <view class="text-center mt-md" style="color:#409EFF;" bindtap="toggleMode">
+      {{isRegister ? '已有账号？去登录' : '没有账号？立即注册'}}
+    </view>
+  </view>
+</view>

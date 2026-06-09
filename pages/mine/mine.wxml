@@ -1,0 +1,67 @@
+<view class="page-body pb-tab safe-bottom">
+  <!-- 用户信息卡片 -->
+  <view class="card flex-row gap-lg">
+    <view class="avatar avatar-primary">{{user.username ? user.username[0] : '?'}}</view>
+    <view class="flex-1">
+      <view class="flex-between">
+        <text class="text-md text-bold">{{user.username || '未登录'}}</text>
+        <text class="tag {{user.role === 0 ? 'tag-primary' : 'tag-success'}}">{{user.role === 0 ? '管理员' : '用户'}}</text>
+      </view>
+      <view class="text-sm text-muted mt-sm">📞 {{user.phone || '未填写'}}</view>
+      <view class="text-sm text-muted">📍 {{user.address || '未填写'}}</view>
+    </view>
+  </view>
+
+  <!-- 管理员：宠物统计 + 审核入口 -->
+  <view wx:if="{{role === 0}}">
+    <view class="flex-row gap-md px-md py-sm">
+      <view class="card-flat flex-1 text-center" style="margin:0;">
+        <text class="text-xl text-bold text-primary">{{myBoardingCount}}</text>
+        <view class="text-sm text-muted">寄养宠物</view>
+      </view>
+      <view class="card-flat flex-1 text-center" style="margin:0;">
+        <text class="text-xl text-bold text-primary">{{myAdoptionCount}}</text>
+        <view class="text-sm text-muted">领养宠物</view>
+      </view>
+    </view>
+    <!-- 审核入口卡片 -->
+    <view class="card" bindtap="goAudit">
+      <view class="flex-between">
+        <view class="flex-row gap-sm">
+          <text style="font-size:24px;">📋</text>
+          <view>
+            <text class="text-bold">领养审核</text>
+            <view class="text-sm text-muted mt-sm">处理用户提交的领养申请</view>
+          </view>
+        </view>
+        <text style="color:#ccc;font-size:18px;">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 普通用户：我的领养申请 -->
+  <view wx:if="{{role === 1}}">
+    <view class="section-title">📋 我的领养申请</view>
+    <view wx:if="{{loadingMyApplies}}" class="loading-more">加载中...</view>
+    <block wx:if="{{!loadingMyApplies && myApplies.length > 0}}" wx:for="{{myApplies}}" wx:key="id">
+      <view class="card-flat">
+        <view class="flex-between">
+          <view class="flex-row gap-sm">
+            <text>🐾</text>
+            <text class="text-bold">{{item.petName}}</text>
+          </view>
+          <text class="tag {{(item.status === '已通过' || item.status === '通过') ? 'tag-success' : (item.status === '已驳回' || item.status === '拒绝') ? 'tag-danger' : 'tag-warning'}}">{{item.status || '待审核'}}</text>
+        </view>
+        <view class="text-sm text-muted mt-sm">{{item.createTime}}</view>
+      </view>
+    </block>
+    <view wx:if="{{!loadingMyApplies && myApplies.length === 0}}" class="empty-state" style="padding:60rpx 40rpx;">
+      <text class="empty-text text-sm">暂无领养申请记录</text>
+    </view>
+  </view>
+
+  <!-- 退出按钮 -->
+  <view style="padding:40rpx;">
+    <button type="warn" bindtap="logout">退出登录</button>
+  </view>
+</view>

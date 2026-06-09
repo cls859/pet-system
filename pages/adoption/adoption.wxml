@@ -1,0 +1,80 @@
+<view class="page-body pb-tab safe-bottom">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input placeholder="搜索待领养宠物" value="{{searchName}}" bindinput="onSearchName" class="search-input" confirm-type="search" bindconfirm="doSearch" />
+    <button size="mini" type="primary" bindtap="doSearch">搜索</button>
+  </view>
+
+  <!-- 列表 -->
+  <block wx:for="{{pets}}" wx:key="id">
+    <view class="card flex-row gap-md {{item.status === 2 ? 'dimmed' : ''}}">
+      <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" mode="aspectFill" class="pet-thumb-lg" />
+      <view wx:else class="pet-thumb-placeholder-lg">🐾</view>
+
+      <view class="flex-1">
+        <view class="flex-between">
+          <text class="text-bold text-md">{{item.name}}</text>
+          <text wx:if="{{item.status === 2}}" class="tag tag-warning">已领养</text>
+        </view>
+        <view class="text-sm text-secondary mt-sm">{{item.species}} · {{item.breed}} · {{item.gender}} · {{item.age}}岁</view>
+        <view class="flex-row gap-sm mt-md">
+          <button size="mini" bindtap="viewTrace" data-id="{{item.id}}">轨迹</button>
+          <button wx:if="{{item.status !== 2}}" size="mini" type="primary" bindtap="openContract" data-id="{{item.id}}">领养</button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-more">加载中...</view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && pets.length === 0}}" class="empty-state">
+    <text class="empty-icon">🏡</text>
+    <text class="empty-text">暂无待领养宠物</text>
+    <text class="text-sm text-muted mt-sm">去寄养页看看有没有可以转为领养的宠物</text>
+  </view>
+
+  <!-- 领养协议弹窗 -->
+  <view wx:if="{{showContract}}" class="modal-overlay" bindtap="closeContract">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="text-center mb-md">
+        <text class="text-lg text-bold">📜 领养承诺书</text>
+      </view>
+      <view class="text-sm" style="line-height:1.8;">
+        <text>我自愿领养 <text class="text-bold">{{currentPet.name}}</text>，承诺：</text>
+        <view style="padding-left:32rpx;margin-top:16rpx;">
+          <view>· 科学喂养，提供安全环境</view>
+          <view>· 适龄绝育，按时疫苗</view>
+          <view>· 绝不遗弃</view>
+          <view>· 接受平台回访</view>
+        </view>
+      </view>
+
+      <!-- 电子签名区 -->
+      <view class="mt-md">
+        <text class="text-sm text-bold">✍️ 电子签名</text>
+        <view class="mt-sm">
+          <canvas 
+            type="2d" 
+            id="signCanvas" 
+            class="sign-canvas" 
+            bindtouchstart="onSignStart" 
+            bindtouchmove="onSignMove" 
+            bindtouchend="onSignEnd"
+            disable-scroll="true">
+          </canvas>
+        </view>
+        <view class="flex-row gap-sm mt-sm">
+          <text class="text-xs text-muted">请在以上区域手写签名</text>
+          <text class="text-xs text-primary" bindtap="clearSign" style="margin-left:auto;">清除重签</text>
+        </view>
+      </view>
+
+      <view class="flex-row gap-md mt-lg">
+        <button class="flex-1" bindtap="closeContract">取消</button>
+        <button class="flex-1" type="primary" bindtap="doApply">确认领养</button>
+      </view>
+    </view>
+  </view>
+</view>
